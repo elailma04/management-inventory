@@ -1,0 +1,56 @@
+<mxfile host="app.diagrams.net" agent="Management Inventory" version="24.0.0">
+  <diagram id="erd-management-inventory" name="ERD Management Inventory">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TABLE: users -->
+        <mxCell id="tbl_users" value="&lt;b&gt;users&lt;/b&gt;&lt;hr style='border-top:1px solid #334155;margin:4px 0;'/&gt;PK id : bigint (unsigned, AI)&lt;br/&gt;name : varchar(255)&lt;br/&gt;UK email : varchar(255)&lt;br/&gt;password : varchar(255)&lt;br/&gt;role : varchar(20) default 'staff'&lt;br/&gt;email_verified_at : timestamp (nullable)&lt;br/&gt;remember_token : varchar(100) (nullable)&lt;br/&gt;created_at : timestamp&lt;br/&gt;updated_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="240" height="175" as="geometry" />
+        </mxCell>
+
+        <!-- TABLE: categories -->
+        <mxCell id="tbl_categories" value="&lt;b&gt;categories&lt;/b&gt;&lt;hr style='border-top:1px solid #334155;margin:4px 0;'/&gt;PK id : bigint (unsigned, AI)&lt;br/&gt;UK name : varchar(100)&lt;br/&gt;UK slug : varchar(120)&lt;br/&gt;description : varchar(255) (nullable)&lt;br/&gt;created_at : timestamp&lt;br/&gt;updated_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="240" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- TABLE: suppliers -->
+        <mxCell id="tbl_suppliers" value="&lt;b&gt;suppliers&lt;/b&gt;&lt;hr style='border-top:1px solid #334155;margin:4px 0;'/&gt;PK id : bigint (unsigned, AI)&lt;br/&gt;UK code : varchar(40)&lt;br/&gt;name : varchar(150)&lt;br/&gt;contact_person : varchar(100) (nullable)&lt;br/&gt;phone : varchar(30) (nullable)&lt;br/&gt;email : varchar(120) (nullable)&lt;br/&gt;address : text (nullable)&lt;br/&gt;created_at : timestamp&lt;br/&gt;updated_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="760" y="320" width="250" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- TABLE: stock_movements -->
+        <mxCell id="tbl_movements" value="&lt;b&gt;stock_movements&lt;/b&gt;&lt;hr style='border-top:1px solid #334155;margin:4px 0;'/&gt;PK id : bigint (unsigned, AI)&lt;br/&gt;FK product_id : bigint&lt;br/&gt;FK user_id : bigint (nullable)&lt;br/&gt;type : enum('in','out','adjustment')&lt;br/&gt;quantity : int&lt;br/&gt;stock_before : int&lt;br/&gt;stock_after : int&lt;br/&gt;reference_no : varchar(80) (nullable)&lt;br/&gt;notes : varchar(255) (nullable)&lt;br/&gt;created_at : timestamp&lt;br/&gt;updated_at : timestamp" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="390" y="45" width="260" height="205" as="geometry" />
+        </mxCell>
+
+        <!-- TABLE: products -->
+        <mxCell id="tbl_products" value="&lt;b&gt;products&lt;/b&gt;&lt;hr style='border-top:1px solid #334155;margin:4px 0;'/&gt;PK id : bigint (unsigned, AI)&lt;br/&gt;FK category_id : bigint (nullable)&lt;br/&gt;FK supplier_id : bigint (nullable)&lt;br/&gt;UK sku : varchar(60)&lt;br/&gt;name : varchar(180)&lt;br/&gt;unit : varchar(30) default 'pcs'&lt;br/&gt;stock : int default 0&lt;br/&gt;min_stock : int default 5&lt;br/&gt;cost_price : decimal(12,2) default 0&lt;br/&gt;selling_price : decimal(12,2) default 0&lt;br/&gt;is_active : boolean default true&lt;br/&gt;created_at : timestamp&lt;br/&gt;updated_at : timestamp&lt;br/&gt;deleted_at : timestamp (nullable)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="390" y="310" width="260" height="245" as="geometry" />
+        </mxCell>
+
+        <!-- REL: users (0..1) -> stock_movements (0..N) -->
+        <mxCell id="rel_users_movements" value="mencatat (0..1 : N)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tbl_users" target="tbl_movements">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- REL: products (1) -> stock_movements (0..N) -->
+        <mxCell id="rel_products_movements" value="terlibat (1 : N)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERone;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tbl_products" target="tbl_movements">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- REL: categories (0..1) -> products (0..N) -->
+        <mxCell id="rel_categories_products" value="memiliki (0..1 : N)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tbl_categories" target="tbl_products">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- REL: suppliers (0..1) -> products (0..N) -->
+        <mxCell id="rel_suppliers_products" value="memasok (0..1 : N)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;strokeColor=#334155;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tbl_suppliers" target="tbl_products">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

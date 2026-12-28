@@ -2,12 +2,30 @@
 
 Aplikasi portofolio Full Stack dengan arsitektur terpisah antara **Backend REST API (Laravel 13 + Sanctum + MySQL)** dan **Frontend SPA (React + Vite + Tailwind CSS)**.
 
+> **Status Proyek (Mode Demo):** Aplikasi ini berjalan dalam **mode demo** untuk keperluan portofolio & simulasi alur gudang. Database sudah dilengkapi *seeder* data awal (kategori, supplier, produk, riwayat stok) serta tombol cepat akun demo di halaman login.
+
 ## Fitur Utama
 - **Autentikasi Token (Laravel Sanctum) & RBAC (`admin` vs `staff`):**
   - **Admin:** Dashboard Statistik & Alert Stok Menipis, CRUD Master Barang, Kategori & Supplier, Kelola User, Riwayat Stok, Stok Opname (`adjustment`), serta Laporan & Export (CSV/Excel & Cetak PDF).
   - **Staff:** Dashboard Staff (Daftar Stok), pencatatan transaksi **Barang Masuk (IN)** dan **Barang Keluar (OUT)** dengan validasi anti-stok minus, serta Riwayat Transaksi.
 - **Pergerakan Stok Transaksional:** Menggunakan `DB::transaction()` + `lockForUpdate()` agar bebas *race condition* dan stok tidak pernah minus.
 - **Audit Trail:** Mencatat waktu, stok awal, perubahan, stok akhir, nomor referensi, catatan, dan petugas.
+
+## Dokumentasi Diagram
+- **ERD Database (draw.io):** Tersedia di [`docs/erd-management-inventory.drawio`](docs/erd-management-inventory.drawio) — dapat dibuka langsung melalui [app.diagrams.net](https://app.diagrams.net) atau ekstensi *Draw.io Integration* di VS Code.
+
+## Panduan Singkat Penggunaan (Mode Demo)
+1. Buka `http://localhost:5173` setelah server backend & frontend berjalan.
+2. Di halaman **Login**, pilih salah satu tombol **Akun Demo** di bagian bawah form:
+   - **Admin (`admin@inventory.test` / `password`):**
+     - Masuk ke **Dashboard Admin** untuk melihat KPI, valuasi stok, dan peringatan stok menipis.
+     - Kelola data melalui menu **Master Barang**, **Kategori & Supplier**, dan **Kelola User**.
+     - Lakukan pencatatan **Stok Masuk / Keluar / Stok Opname** dari tombol `+/- Stok` di Master Barang.
+     - Buka **Laporan & Export** untuk memfilter laporan dan mengunduh **CSV (Excel)** atau **Cetak / Simpan PDF**.
+   - **Staff (`staff@inventory.test` / `password`):**
+     - Langsung diarahkan ke **Dashboard Staff (Daftar Stok)**.
+     - Gunakan tombol **`+ Barang Masuk (IN)`** untuk menambah stok atau **`- Barang Keluar (OUT)`** untuk mengurangi stok (sistem otomatis menolak jika jumlah keluar melebihi stok tersedia).
+     - Pantau log transaksi pada menu **Riwayat Transaksi**.
 
 ## Cara Menjalankan Lokal
 ### Opsi 1: 1 Terminal (PowerShell)
@@ -29,7 +47,3 @@ cd D:\Portofolio\inventory-system
    npm install
    npm run dev
    ```
-
-Buka `http://localhost:5173`.
-- **Akun Admin:** `admin@inventory.test` / `password`
-- **Akun Staff:** `staff@inventory.test` / `password`
