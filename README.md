@@ -11,8 +11,13 @@ Aplikasi portofolio Full Stack dengan arsitektur terpisah antara **Backend REST 
 - **Pergerakan Stok Transaksional:** Menggunakan `DB::transaction()` + `lockForUpdate()` agar bebas *race condition* dan stok tidak pernah minus.
 - **Audit Trail:** Mencatat waktu, stok awal, perubahan, stok akhir, nomor referensi, catatan, dan petugas.
 
-## Dokumentasi Diagram
-- **ERD Database (draw.io):** Tersedia di [`docs/erd-management-inventory.drawio`](docs/erd-management-inventory.drawio) — dapat dibuka langsung melalui [app.diagrams.net](https://app.diagrams.net) atau ekstensi *Draw.io Integration* di VS Code.
+## Dokumentasi Diagram (`docs/`)
+Seluruh diagram arsitektur (format **draw.io**) tersedia di folder `docs/` dan dapat dibuka melalui [app.diagrams.net](https://app.diagrams.net) atau ekstensi *Draw.io Integration* di VS Code:
+- [`docs/flowchart-sistem.drawio`](docs/flowchart-sistem.drawio) — Flowchart alur login, RBAC Admin vs Staff, dan transaksi.
+- [`docs/usecase-diagram.drawio`](docs/usecase-diagram.drawio) — Use Case Diagram untuk Admin & Staff Gudang.
+- [`docs/erd-management-inventory.drawio`](docs/erd-management-inventory.drawio) — ERD Database MySQL (`users`, `categories`, `suppliers`, `products`, `stock_movements`).
+- [`docs/activity-diagram.drawio`](docs/activity-diagram.drawio) — Activity Diagram transaksi Barang Masuk (`IN`) & Barang Keluar (`OUT`).
+- [`docs/sequence-diagram.drawio`](docs/sequence-diagram.drawio) — Sequence Diagram autentikasi Sanctum & transaksi stok.
 
 ## Panduan Singkat Penggunaan (Mode Demo)
 1. Buka `http://localhost:5173` setelah server backend & frontend berjalan.

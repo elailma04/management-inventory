@@ -1,0 +1,116 @@
+<mxfile host="app.diagrams.net" agent="Management Inventory" version="24.0.0">
+  <diagram id="activity-diagram" name="Activity Diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- LEFT: STOCK IN -->
+        <mxCell id="pool_in" value="Activity Diagram: Transaksi Barang Masuk (Stock In)" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=1;startSize=30;horizontalStack=0;fillColor=#ffffff;strokeColor=#0f172a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="520" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_in_user" value="Staff / Admin" style="swimlane;horizontal=0;startSize=30;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="pool_in">
+          <mxGeometry y="30" width="520" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="in_start" value="" style="ellipse;fillColor=#0f172a;strokeColor=#0f172a;" vertex="1" parent="lane_in_user">
+          <mxGeometry x="80" y="20" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="in_open" value="Membuka menu&#xa;Barang Masuk (IN)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_in_user">
+          <mxGeometry x="50" y="75" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in_fill" value="Memilih barang, mengisi qty,&#xa;no. referensi &amp; catatan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_in_user">
+          <mxGeometry x="250" y="75" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in_save" value="Klik tombol Simpan Transaksi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_in_user">
+          <mxGeometry x="275" y="155" width="160" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane_in_sys" value="Sistem (React + Laravel API)" style="swimlane;horizontal=0;startSize=30;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="pool_in">
+          <mxGeometry y="260" width="520" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="in_chk" value="Validasi input lengkap&#xa;&amp; qty &gt; 0?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_in_sys">
+          <mxGeometry x="275" y="25" width="160" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="in_err" value="Tampilkan pesan error&#xa;validasi di form" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_in_sys">
+          <mxGeometry x="60" y="37" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in_tx" value="BEGIN TRANSACTION (lockForUpdate)&#xa;Insert stock_movements (in)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_in_sys">
+          <mxGeometry x="245" y="135" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in_upd" value="Update products.stock = stock + qty&#xa;&amp; COMMIT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_in_sys">
+          <mxGeometry x="245" y="210" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in_ok" value="Tampilkan notifikasi sukses&#xa;&amp; perbarui tabel stok" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_in_sys">
+          <mxGeometry x="50" y="210" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="in_end" value="" style="ellipse;shape=doubleEllipse;fillColor=#0f172a;strokeColor=#0f172a;" vertex="1" parent="lane_in_sys">
+          <mxGeometry x="115" y="278" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- RIGHT: STOCK OUT -->
+        <mxCell id="pool_out" value="Activity Diagram: Transaksi Barang Keluar (Stock Out)" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=1;startSize=30;horizontalStack=0;fillColor=#ffffff;strokeColor=#0f172a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="30" width="520" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_out_user" value="Staff / Admin" style="swimlane;horizontal=0;startSize=30;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="pool_out">
+          <mxGeometry y="30" width="520" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="out_start" value="" style="ellipse;fillColor=#0f172a;strokeColor=#0f172a;" vertex="1" parent="lane_out_user">
+          <mxGeometry x="80" y="20" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="out_open" value="Membuka menu&#xa;Barang Keluar (OUT)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_out_user">
+          <mxGeometry x="50" y="75" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out_fill" value="Memilih barang, mengisi qty,&#xa;no. referensi &amp; keperluan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_out_user">
+          <mxGeometry x="250" y="75" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out_save" value="Klik tombol Simpan Transaksi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_out_user">
+          <mxGeometry x="275" y="155" width="160" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane_out_sys" value="Sistem (React + Laravel API)" style="swimlane;horizontal=0;startSize=30;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="pool_out">
+          <mxGeometry y="260" width="520" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="out_chk" value="Cek stok tersedia:&#xa;qty &lt;= products.stock?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_out_sys">
+          <mxGeometry x="275" y="25" width="160" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="out_err" value="Tampilkan peringatan:&#xa;Stok tidak mencukupi (422)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_out_sys">
+          <mxGeometry x="50" y="37" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out_tx" value="BEGIN TRANSACTION (lockForUpdate)&#xa;Insert stock_movements (out)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_out_sys">
+          <mxGeometry x="245" y="135" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out_upd" value="Update products.stock = stock - qty&#xa;&amp; COMMIT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_out_sys">
+          <mxGeometry x="245" y="210" width="220" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out_ok" value="Tampilkan notifikasi sukses&#xa;&amp; perbarui tabel stok" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="lane_out_sys">
+          <mxGeometry x="50" y="210" width="160" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="out_end" value="" style="ellipse;shape=doubleEllipse;fillColor=#0f172a;strokeColor=#0f172a;" vertex="1" parent="lane_out_sys">
+          <mxGeometry x="115" y="278" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- IN EDGES -->
+        <mxCell id="ie1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="lane_in_user" source="in_start" target="in_open"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ie2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="lane_in_user" source="in_open" target="in_fill"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ie3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="lane_in_user" source="in_fill" target="in_save"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ie4" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="pool_in" source="in_save" target="in_chk"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ie5" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="lane_in_sys" source="in_chk" target="in_err"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ie6" value="Ya" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="lane_in_sys" source="in_chk" target="in_tx"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ie7" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="lane_in_sys" source="in_tx" target="in_upd"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ie8" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="lane_in_sys" source="in_upd" target="in_ok"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ie9" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="lane_in_sys" source="in_ok" target="in_end"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- OUT EDGES -->
+        <mxCell id="oe1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="lane_out_user" source="out_start" target="out_open"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="oe2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="lane_out_user" source="out_open" target="out_fill"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="oe3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="lane_out_user" source="out_fill" target="out_save"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="oe4" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="pool_out" source="out_save" target="out_chk"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="oe5" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="lane_out_sys" source="out_chk" target="out_err"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="oe6" value="Ya" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="lane_out_sys" source="out_chk" target="out_tx"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="oe7" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="lane_out_sys" source="out_tx" target="out_upd"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="oe8" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="lane_out_sys" source="out_upd" target="out_ok"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="oe9" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="lane_out_sys" source="out_ok" target="out_end"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

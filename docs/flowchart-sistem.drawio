@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net" agent="Management Inventory" version="24.0.0">
+  <diagram id="flowchart-sistem" name="Flowchart Sistem">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="fc_start" value="Mulai" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="30" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fc_input" value="Input Email &amp; Password" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="380" y="110" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fc_valid" value="Kredensial&#xa;Valid?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="415" y="190" width="130" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fc_fail" value="Tampilkan Pesan&#xa;Login Gagal" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="190" y="202" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fc_role" value="Cek Role&#xa;Pengguna?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="415" y="300" width="130" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- ADMIN FLOW -->
+        <mxCell id="fc_admin_dash" value="Masuk Dashboard Admin&#xa;(Statistik &amp; Alert Stok)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="175" y="420" width="190" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fc_admin_menu" value="Pilih Menu Admin:&#xa;Master Barang / Kategori / Supplier /&#xa;Kelola User / Laporan &amp; Export" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="135" y="510" width="270" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fc_admin_proc" value="Proses Data (CRUD / Export CSV &amp; PDF)&#xa;di Database MySQL" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="155" y="610" width="230" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- STAFF FLOW -->
+        <mxCell id="fc_staff_dash" value="Masuk Dashboard Staff&#xa;(Lihat Daftar Stok)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="605" y="420" width="190" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fc_staff_tx" value="Pilih Jenis&#xa;Transaksi?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="635" y="505" width="130" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fc_staff_in" value="Input Barang Masuk (IN)&#xa;&amp; Tambah Stok" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="490" y="610" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fc_staff_out" value="Input Barang Keluar (OUT)&#xa;&amp; Cek Stok Tersedia" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="730" y="610" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- LOGOUT & END -->
+        <mxCell id="fc_logout" value="Selesai /&#xa;Logout?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="415" y="720" width="130" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fc_end" value="Selesai" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="420" y="830" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- CONNECTORS -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="fc_start" target="fc_input"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="fc_input" target="fc_valid"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fc_valid" target="fc_fail"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="fc_fail" target="fc_input"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="265" y="135" /></Array></mxGeometry></mxCell>
+        <mxCell id="e5" value="Ya" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fc_valid" target="fc_role"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="Admin" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fc_role" target="fc_admin_dash"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="fc_admin_dash" target="fc_admin_menu"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="fc_admin_menu" target="fc_admin_proc"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="fc_admin_proc" target="fc_logout"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="270" y="758" /></Array></mxGeometry></mxCell>
+        <mxCell id="e10" value="Staff" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fc_role" target="fc_staff_dash"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="fc_staff_dash" target="fc_staff_tx"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" value="IN" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fc_staff_tx" target="fc_staff_in"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" value="OUT" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fc_staff_tx" target="fc_staff_out"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="fc_staff_in" target="fc_logout"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="580" y="758" /></Array></mxGeometry></mxCell>
+        <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="fc_staff_out" target="fc_logout"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="820" y="758" /></Array></mxGeometry></mxCell>
+        <mxCell id="e16" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fc_logout" target="fc_role"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="80" y="758" /><mxPoint x="80" y="338" /></Array></mxGeometry></mxCell>
+        <mxCell id="e17" value="Ya" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fc_logout" target="fc_end"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

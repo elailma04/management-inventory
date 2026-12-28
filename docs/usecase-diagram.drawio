@@ -1,0 +1,96 @@
+<mxfile host="app.diagrams.net" agent="Management Inventory" version="24.0.0">
+  <diagram id="usecase-diagram" name="Use Case Diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- SYSTEM BOUNDARY -->
+        <mxCell id="uc_box" value="Management Inventory (porto_inventory)" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fillColor=none;strokeColor=#0f172a;strokeWidth=2;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="170" y="40" width="760" height="620" as="geometry" />
+        </mxCell>
+
+        <!-- ACTORS -->
+        <mxCell id="actor_admin" value="Admin" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="290" width="40" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor_staff" value="Staff Gudang" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="340" width="40" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- USE CASES -->
+        <mxCell id="uc_login" value="Login &amp; Autentikasi&#xa;(Laravel Sanctum)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="455" y="90" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_users" value="Mengelola Pengguna &amp;&#xa;Hak Akses (Admin / Staff)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="210" y="130" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_master" value="Mengelola Master Data&#xa;(Kategori &amp; Supplier)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="210" y="220" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_products" value="Mengelola Data Barang&#xa;&amp; Batas Stok Minimum" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="210" y="310" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_dash" value="Memantau Dashboard&#xa;&amp; Peringatan Stok Menipis" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="210" y="400" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_report" value="Melihat &amp; Mengunduh&#xa;Laporan (CSV &amp; PDF)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="210" y="490" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_in" value="Mencatat Transaksi&#xa;Barang Masuk (IN)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="700" y="210" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_in_val" value="Memvalidasi Input &amp;&#xa;Menambah Stok Otomatis" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="455" y="210" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_out" value="Mencatat Transaksi&#xa;Barang Keluar (OUT)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="700" y="340" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_out_chk" value="Memeriksa Ketersediaan&#xa;Stok Saat Ini" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="455" y="340" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_out_err" value="Menampilkan Peringatan&#xa;Stok Tidak Mencukupi" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="455" y="440" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_history" value="Melihat Riwayat Transaksi&#xa;Pergerakan Stok" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="700" y="480" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_stock_list" value="Melihat Daftar &amp; Status&#xa;Stok Barang" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="455" y="565" width="180" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- LINKS -->
+        <mxCell id="l1" style="endArrow=classic;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="actor_admin" target="uc_login"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l2" style="endArrow=classic;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="actor_admin" target="uc_users"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l3" style="endArrow=classic;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="actor_admin" target="uc_master"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l4" style="endArrow=classic;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="actor_admin" target="uc_products"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l5" style="endArrow=classic;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="actor_admin" target="uc_dash"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l6" style="endArrow=classic;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="actor_admin" target="uc_report"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l7" style="endArrow=classic;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="actor_admin" target="uc_stock_list"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="80" y="598" /></Array></mxGeometry></mxCell>
+
+        <mxCell id="l8" style="endArrow=classic;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="actor_staff" target="uc_login"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l9" style="endArrow=classic;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="actor_staff" target="uc_in"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l10" style="endArrow=classic;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="actor_staff" target="uc_out"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l11" style="endArrow=classic;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="actor_staff" target="uc_history"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l12" style="endArrow=classic;html=1;strokeColor=#0f172a;" edge="1" parent="1" source="actor_staff" target="uc_stock_list"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1030" y="598" /></Array></mxGeometry></mxCell>
+
+        <mxCell id="l_inc1" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_in" target="uc_in_val"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l_inc2" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_out" target="uc_out_chk"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="l_ext1" value="&lt;&lt;extend&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_out_err" target="uc_out"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

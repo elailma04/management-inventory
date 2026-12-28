@@ -1,0 +1,72 @@
+<mxfile host="app.diagrams.net" agent="Management Inventory" version="24.0.0">
+  <diagram id="sequence-diagram" name="Sequence Diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- LIFELINES -->
+        <mxCell id="ll_user" value="Admin / Staff" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffffff;strokeColor=#0f172a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="40" width="130" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_fe" value="Frontend&#xa;(React + Vite)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffffff;strokeColor=#0f172a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="150" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_be" value="Backend&#xa;(Laravel REST API)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffffff;strokeColor=#0f172a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="560" y="40" width="160" height="580" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_db" value="Database&#xa;(MySQL)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#ffffff;strokeColor=#0f172a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="40" width="140" height="580" as="geometry" />
+        </mxCell>
+
+        <!-- FRAME 1: LOGIN -->
+        <mxCell id="frame_1" value="Alur 1: Autentikasi Login (Laravel Sanctum)" style="shape=umlFrame;whiteSpace=wrap;html=1;width=260;height=25;fillColor=none;strokeColor=#0f172a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="105" width="950" height="230" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m1" value="1. Input email &amp; password, klik Login" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="125" y="155" as="sourcePoint" /><mxPoint x="375" y="155" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="2. POST /api/auth/login {email, password}" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="185" as="sourcePoint" /><mxPoint x="640" y="185" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="3. SELECT * FROM users WHERE email = ?" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="640" y="215" as="sourcePoint" /><mxPoint x="900" y="215" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="4. Return data user" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="900" y="245" as="sourcePoint" /><mxPoint x="640" y="245" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="5. 200 OK {token, user: {name, role}}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="640" y="275" as="sourcePoint" /><mxPoint x="375" y="275" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="6. Simpan token &amp; arahkan sesuai role" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="305" as="sourcePoint" /><mxPoint x="125" y="305" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- FRAME 2: STOCK MOVEMENT -->
+        <mxCell id="frame_2" value="Alur 2: Transaksi Barang Masuk / Keluar" style="shape=umlFrame;whiteSpace=wrap;html=1;width=260;height=25;fillColor=none;strokeColor=#0f172a;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="950" height="230" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m7" value="7. Isi form transaksi &amp; klik Simpan" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="125" y="410" as="sourcePoint" /><mxPoint x="375" y="410" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="8. POST /api/stock-movements (Bearer Token)" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="440" as="sourcePoint" /><mxPoint x="640" y="440" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="9. BEGIN TX: Insert stock_movements &amp; Update products.stock" style="html=1;verticalAlign=bottom;endArrow=block;strokeColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="640" y="470" as="sourcePoint" /><mxPoint x="900" y="470" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m10" value="10. COMMIT berhasil" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="900" y="500" as="sourcePoint" /><mxPoint x="640" y="500" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="11. 201 Created {data}" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="640" y="530" as="sourcePoint" /><mxPoint x="375" y="530" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="m12" value="12. Tampilkan notifikasi &amp; update tabel" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;strokeColor=#0f172a;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="375" y="560" as="sourcePoint" /><mxPoint x="125" y="560" as="targetPoint" /></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
